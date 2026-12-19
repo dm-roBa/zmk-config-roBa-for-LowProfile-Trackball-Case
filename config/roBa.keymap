@@ -160,6 +160,13 @@
             bindings = <&kp END &kp LS(HOME) &kp LG(C) &kp ESC>;
             label = "LINE_COPY_MAC";
         };
+
+        new_macro: new_macro {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&none &kp J &kp K &kp L>;
+            label = "NEW_MACRO";
+        };
     };
 
     behaviors {
