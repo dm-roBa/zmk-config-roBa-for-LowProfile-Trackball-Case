@@ -45,11 +45,6 @@
             key-positions = <12 13>;
         };
 
-        muhennkann {
-            bindings = <&to_layer_0 INT_MUHENKAN>;
-            key-positions = <11 10>;
-        };
-
         eq {
             bindings = <&kp EQUAL>;
             key-positions = <24 25>;
@@ -91,7 +86,7 @@
         ps3: ps3 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&none &kp LS(R) &kp L &kp V &kp D &kp N0 &kp N3 &kp N2 &kp N3>;
+            bindings = <&kp LS(R) &kp L &kp V &kp D &kp N0 &kp N3 &kp N2 &kp N3>;
             label = "PS3";
         };
 
@@ -143,6 +138,13 @@
             #binding-cells = <0>;
             bindings = <&bt BT_SEL 0 &to 0>;
             label = "CHANGE_WIN";
+        };
+
+        mac_pass: mac_pass {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(R) &kp L &kp V &kp D &kp N0 &kp N3 &kp N2 &kp W>;
+            label = "MAC_PASS";
         };
     };
 
@@ -341,7 +343,7 @@
 &kp LG(LC(Q))    &ps2         &ps3      &ps4        &jugyoin                               &kp GRAVE      &trans         &kp LEFT_BRACKET  &kp RIGHT_BRACKET     &trans
 &kp EXCLAMATION  &kp AT_SIGN  &kp HASH  &kp DOLLAR  &kp PERCENT  &kp Y       &kp TILDE     &kp CARET      &kp AMPERSAND  &kp ASTERISK      &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
 &trans           &trans       &trans    &trans      &trans       &trans      &kp GRAVE     &kp BACKSLASH  &trans         &kp LEFT_BRACE    &kp RIGHT_BRACE       &trans
-&trans           &trans       &trans    &trans      &trans       &trans      &kp LC(LEFT)  &kp LC(RIGHT)                                                         &trans
+&trans           &trans       &trans    &trans      &trans       &trans      &kp LC(LEFT)  &kp LC(RIGHT)                                                         &mac_pass
             >;
 
             sensor-bindings = <&inc_dec_kp (LS(LEFT)) LS(RIGHT)>;
