@@ -290,5 +290,27 @@
 &trans     &trans  &trans  &kp TILDE  &trans  &trans      &trans  &trans                          &trans
             >;
         };
+
+        default-mac {
+            bindings = <
+&kp Q             &kp W         &kp E         &kp R                         &kp T                                               &kp Y        &kp U  &lt 5 I    &kp O    &kp P
+&lt 10 A          &kp S         &kp D         &kp F                         &kp G      &kp LS(LG(S))          &kp TILDE         &kp H        &kp J  &kp K      &kp L    &kp SEMICOLON
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                         &kp B      &kp TAB                &kp GRAVE         &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
+&kp LCTRL         &kp LEFT_ALT  &kp LEFT_GUI  &lt_to_layer_0 (9) LC(SPACE)  &kp SPACE  &lt (8) LC(SPACE)      &lt 11 BACKSPACE  &lt 7 ENTER                             &lt 6 DELETE
+            >;
+
+            sensor-bindings = <&sensor_scroll_mouse>;
+        };
+
+        MACRO-ARROW-Mac {
+            bindings = <
+&kp ESCAPE  &trans                    &kp LG(LC(N))  &kp LG(R)               &trans                                      &kp LC(UP_ARROW)  &kp LG(Y)       &kp UP_ARROW    &kp LG(Z)        &trans
+&trans      &kp LS(LG(LC(NUMBER_4)))  &kp LS(F12)    &kp LS(LA(DOWN_ARROW))  &kp LA(LS(UP_ARROW))  &trans      &trans    &kp HOME          &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp END
+&trans      &trans                    &line_copy     &kp LS(LA(MINUS))       &kp LA(PLUS)          &trans      &trans    &trans            &trans          &trans          &kp LC(LS(L))    &trans
+&trans      &trans                    &trans         &trans                  &trans                &trans      &mkp MB5  &mkp MB4                                                           &sleep
+            >;
+
+            sensor-bindings = <&alt_tab>;
+        };
     };
 };
