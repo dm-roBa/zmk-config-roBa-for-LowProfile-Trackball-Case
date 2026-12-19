@@ -59,6 +59,11 @@
             bindings = <&kp MINUS>;
             key-positions = <19 18>;
         };
+
+        te {
+            bindings = <&kp B>;
+            key-positions = <18 19 20>;
+        };
     };
 
     macros {
