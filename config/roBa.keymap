@@ -130,6 +130,20 @@
             label = "SLEEP";
             wait-ms = <100>;
         };
+
+        change_mac: change_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 2 &to 12>;
+            label = "CHANGE_MAC";
+        };
+
+        change_win: change_win {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 0 &to 0>;
+            label = "CHANGE_WIN";
+        };
     };
 
     behaviors {
@@ -234,7 +248,7 @@
         BT {
             bindings = <
 &trans  &trans        &trans        &trans        &trans                           &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3    &bt BT_SEL 4
-&trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans        &trans        &trans        &trans          &trans
+&trans  &trans        &trans        &trans        &trans  &trans      &trans       &change_win   &trans        &change_mac   &trans          &trans
 &trans  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans  &trans      &bootloader  &trans        &trans        &trans        &bt BT_CLR_ALL  &bt BT_CLR
 &trans  &trans        &trans        &trans        &trans  &trans      &trans       &trans                                                    &trans
             >;
@@ -293,24 +307,44 @@
 
         default-mac {
             bindings = <
-&kp Q             &kp W         &kp E         &kp R                         &kp T                                               &kp Y        &kp U  &lt 5 I    &kp O    &kp P
-&lt 10 A          &kp S         &kp D         &kp F                         &kp G      &kp LS(LG(S))          &kp TILDE         &kp H        &kp J  &kp K      &kp L    &kp SEMICOLON
-&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V                         &kp B      &kp TAB                &kp GRAVE         &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
-&kp LCTRL         &kp LEFT_ALT  &kp LEFT_GUI  &lt_to_layer_0 (9) LC(SPACE)  &kp SPACE  &lt (8) LC(SPACE)      &lt 11 BACKSPACE  &lt 7 ENTER                             &lt 6 DELETE
+&kp Q             &kp W         &kp E         &kp R               &kp T                                                      &kp Y        &kp U  &lt 5 I    &kp O    &kp P
+&lt 14 A          &kp S         &kp D         &kp F               &kp G      &kp LS(LG(LC(NUMBER_4)))      &kp TILDE         &kp H        &kp J  &kp K      &kp L    &kp SEMICOLON
+&mt LEFT_SHIFT Z  &kp X         &kp C         &kp V               &kp B      &kp TAB                       &kp GRAVE         &kp N        &kp M  &kp COMMA  &kp DOT  &kp SLASH
+&kp LCTRL         &kp LEFT_ALT  &kp LEFT_GUI  &lt (13) LC(SPACE)  &kp SPACE  &lt (15) LC(SPACE)            &lt 11 BACKSPACE  &lt 7 ENTER                             &lt 6 DELETE
             >;
 
             sensor-bindings = <&sensor_scroll_mouse>;
         };
 
-        MACRO-ARROW-Mac {
+        MACRO-ARROW-MAC {
             bindings = <
-&kp ESCAPE  &trans                    &kp LG(LC(N))  &kp LG(R)               &trans                                      &kp LC(UP_ARROW)  &kp LG(Y)       &kp UP_ARROW    &kp LG(Z)        &trans
-&trans      &kp LS(LG(LC(NUMBER_4)))  &kp LS(F12)    &kp LS(LA(DOWN_ARROW))  &kp LA(LS(UP_ARROW))  &trans      &trans    &kp HOME          &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp END
-&trans      &trans                    &line_copy     &kp LS(LA(MINUS))       &kp LA(PLUS)          &trans      &trans    &trans            &trans          &trans          &kp LC(LS(L))    &trans
-&trans      &trans                    &trans         &trans                  &trans                &trans      &mkp MB5  &mkp MB4                                                           &sleep
+&kp ESCAPE  &trans                    &kp LG(N)   &trans  &trans                        &kp LC(UP_ARROW)  &kp LG(Y)       &kp UP_ARROW    &kp LG(Z)        &trans
+&trans      &kp LS(LG(LC(NUMBER_4)))  &trans      &trans  &trans  &trans      &trans    &kp HOME          &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp END
+&trans      &trans                    &line_copy  &trans  &trans  &trans      &trans    &trans            &trans          &trans          &trans           &trans
+&trans      &trans                    &trans      &trans  &trans  &trans      &mkp MB5  &mkp MB4                                                           &sleep
             >;
 
             sensor-bindings = <&alt_tab>;
+        };
+
+        EMACS-MAC {
+            bindings = <
+&kp LG(F)  &kp LG(X)  &kp END     &trans     &kp LG(C)                           &kp LG(V)       &trans  &kp LG(I)  &trans     &kp UP_ARROW
+&trans     &kp HOME   &kp DELETE  &kp RIGHT  &kp ESC         &trans      &trans  &kp BACKSPACE   &trans  &ctrl_d    &kp LG(L)  &kp LG(SEMICOLON)
+&trans     &trans     &trans      &trans     &kp LEFT        &trans      &trans  &kp DOWN_ARROW  &trans  &trans     &trans     &kp LG(SLASH)
+&trans     &trans     &trans      &kp LG(S)  &kt LEFT_SHIFT  &trans      &trans  &trans                                        &trans
+            >;
+        };
+
+        SIMBOL-MAC {
+            bindings = <
+&kp LG(LC(Q))    &ps2         &ps3      &ps4        &jugyoin                               &kp GRAVE      &trans         &kp LEFT_BRACKET  &kp RIGHT_BRACKET     &trans
+&kp EXCLAMATION  &kp AT_SIGN  &kp HASH  &kp DOLLAR  &kp PERCENT  &kp Y       &kp TILDE     &kp CARET      &kp AMPERSAND  &kp ASTERISK      &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
+&trans           &trans       &trans    &trans      &trans       &trans      &kp GRAVE     &kp BACKSLASH  &trans         &kp LEFT_BRACE    &kp RIGHT_BRACE       &trans
+&trans           &trans       &trans    &trans      &trans       &trans      &kp LC(LEFT)  &kp LC(RIGHT)                                                         &trans
+            >;
+
+            sensor-bindings = <&inc_dec_kp (LS(LEFT)) LS(RIGHT)>;
         };
     };
 };
