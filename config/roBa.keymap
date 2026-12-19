@@ -140,11 +140,25 @@
             label = "CHANGE_WIN";
         };
 
-        mac_pass: mac_pass {
+        mac_ps: mac_pass {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&kp LS(R) &kp L &kp V &kp D &kp N0 &kp N3 &kp N2 &kp W>;
             label = "MAC_PASS";
+        };
+
+        ctrl_d_mac: ctrl_d_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LS(END) &kp LG(X)>;
+            label = "CTRL_D_MAC";
+        };
+
+        line_copy_mac: line_copy_mac {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp END &kp LS(HOME) &kp LG(C) &kp ESC>;
+            label = "LINE_COPY_MAC";
         };
     };
 
@@ -320,10 +334,10 @@
 
         MACRO-ARROW-MAC {
             bindings = <
-&kp ESCAPE  &trans                    &kp LG(N)   &trans  &trans                        &kp LC(UP_ARROW)  &kp LG(Y)       &kp UP_ARROW    &kp LG(Z)        &trans
-&trans      &kp LS(LG(LC(NUMBER_4)))  &trans      &trans  &trans  &trans      &trans    &kp HOME          &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp END
-&trans      &trans                    &line_copy  &trans  &trans  &trans      &trans    &trans            &trans          &trans          &trans           &trans
-&trans      &trans                    &trans      &trans  &trans  &trans      &mkp MB5  &mkp MB4                                                           &sleep
+&kp ESCAPE  &trans                    &kp LG(N)       &trans  &trans                        &kp LC(UP_ARROW)  &kp LG(Y)       &kp UP_ARROW    &kp LG(Z)        &trans
+&trans      &kp LS(LG(LC(NUMBER_4)))  &trans          &trans  &trans  &trans      &trans    &kp HOME          &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp END
+&trans      &trans                    &line_copy_mac  &trans  &trans  &trans      &trans    &trans            &trans          &trans          &trans           &trans
+&trans      &trans                    &trans          &trans  &trans  &trans      &mkp MB5  &mkp MB4                                                           &sleep
             >;
 
             sensor-bindings = <&alt_tab>;
@@ -331,10 +345,10 @@
 
         EMACS-MAC {
             bindings = <
-&kp LG(F)  &kp LG(X)  &kp END     &trans     &kp LG(C)                           &kp LG(V)       &trans  &kp LG(I)  &trans     &kp UP_ARROW
-&trans     &kp HOME   &kp DELETE  &kp RIGHT  &kp ESC         &trans      &trans  &kp BACKSPACE   &trans  &ctrl_d    &kp LG(L)  &kp LG(SEMICOLON)
-&trans     &trans     &trans      &trans     &kp LEFT        &trans      &trans  &kp DOWN_ARROW  &trans  &trans     &trans     &kp LG(SLASH)
-&trans     &trans     &trans      &kp LG(S)  &kt LEFT_SHIFT  &trans      &trans  &trans                                        &trans
+&kp LG(F)  &kp LG(X)  &kp END     &trans     &kp LG(C)                           &kp LG(V)       &trans  &kp LG(I)    &trans     &kp UP_ARROW
+&trans     &kp HOME   &kp DELETE  &kp RIGHT  &kp ESC         &trans      &trans  &kp BACKSPACE   &trans  &ctrl_d_mac  &kp LG(L)  &kp LG(SEMICOLON)
+&trans     &trans     &trans      &trans     &kp LEFT        &trans      &trans  &kp DOWN_ARROW  &trans  &trans       &trans     &kp LG(SLASH)
+&trans     &trans     &trans      &kp LG(S)  &kt LEFT_SHIFT  &trans      &trans  &trans                                          &trans
             >;
         };
 
@@ -343,7 +357,7 @@
 &kp LG(LC(Q))    &ps2         &ps3      &ps4        &jugyoin                               &kp GRAVE      &trans         &kp LEFT_BRACKET  &kp RIGHT_BRACKET     &trans
 &kp EXCLAMATION  &kp AT_SIGN  &kp HASH  &kp DOLLAR  &kp PERCENT  &kp Y       &kp TILDE     &kp CARET      &kp AMPERSAND  &kp ASTERISK      &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
 &trans           &trans       &trans    &trans      &trans       &trans      &kp GRAVE     &kp BACKSLASH  &trans         &kp LEFT_BRACE    &kp RIGHT_BRACE       &trans
-&trans           &trans       &trans    &trans      &trans       &trans      &kp LC(LEFT)  &kp LC(RIGHT)                                                         &mac_pass
+&trans           &trans       &trans    &trans      &trans       &trans      &kp LC(LEFT)  &kp LC(RIGHT)                                                         &mac_ps
             >;
 
             sensor-bindings = <&inc_dec_kp (LS(LEFT)) LS(RIGHT)>;
